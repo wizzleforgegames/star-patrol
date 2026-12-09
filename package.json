@@ -1,0 +1,41 @@
+{
+  "name": "star-patrol",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.js",
+    "zip": "node build.js && node tools/zip_dist.js",
+    "look": "node build.js && node tests/look.js",
+    "balance": "node build.js && node tests/balance.js",
+    "i18n": "node tests/i18n.js",
+    "smoke": "node build.js && node tests/smoke.js",
+    "check": "node tests/unit.js && node build.js && node tests/i18n.js && node tests/smoke.js && node tests/errlog.js",
+    "store": "node tools/store_assets.js",
+    "sweep": "node build.js && node tests/sweep.js",
+    "balance:median": "node build.js && sh _qa/n73/seeds.sh all 120 && node _qa/n73/apply_par.js _qa/n73/med_s1.log _qa/n73/med_s2.log _qa/n73/med_s3.log && node _qa/n73/sync_measured.js _qa/n73/med_s1.log _qa/n73/med_s2.log _qa/n73/med_s3.log",
+    "touch": "node build.js && node tests/touch.js",
+    "perf": "node build.js && node tests/perf.js 1,25,50",
+    "zip:smoke": "node build.js && node tools/zip_dist.js && node tests/zip_smoke.js",
+    "errlog": "node build.js && node tests/errlog.js",
+    "serve": "python3 tools/serve.py 8099",
+    "unit": "node tests/unit.js",
+    "test": "node tests/unit.js && node build.js && node tests/i18n.js && node tests/smoke.js && node tests/errlog.js && node tests/damage.js && node tests/convoy.js",
+    "ci": "node tests/unit.js && node build.js && node tests/i18n.js && node tests/smoke.js && node tests/errlog.js && node tests/damage.js && node tests/progression.js && node tests/touch.js && node tests/ergo.js && node tests/convoy.js && node tests/rival.js && node tests/sweep.js 1,15,30,50 30",
+    "perf:serve": "python3 tools/serve.py 8099",
+    "damage": "node build.js && node tests/damage.js",
+    "progression": "node build.js && node tests/progression.js",
+    "rival": "node build.js && node tests/rival.js",
+    "ergo": "node build.js && node tests/ergo.js",
+    "convoy": "node build.js && node tests/convoy.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Аркада об открытом космосе: бой, добыча ресурсов, 50 секторов по 10 регионам. Управление: ПК (WASD+мышь) и телефон (два джойстика).",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "^1.64.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
